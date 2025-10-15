@@ -1,0 +1,123 @@
+
+<div class="header-background">
+    <div class="header-content">
+        <h1 class="page-title">TTH UI TRACKER</h1>
+        <p>Manage employee progress with ease</p>
+    </div>
+    <table mat-table [dataSource]="associateData" class="mat-elevation-z8 custom-table">
+        <ng-container matColumnDef="empId">
+            <th mat-header-cell *matHeaderCellDef>
+                Emp ID
+                <input matInput type="number" [(ngModel)]="empIdFilter"
+                    (ngModelChange)="applyColumnFilter('EmpNo', empIdFilter)" placeholder="Filter Id"
+                    class="column-filter" />
+            </th>
+            <td mat-cell *matCellDef="let row">{{ row.EmpNo }}</td>
+        </ng-container>
+        <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef>
+                Name
+                <input matInput type="text" [(ngModel)]="nameFilter"
+                    (ngModelChange)="applyColumnFilter('Name', nameFilter)" placeholder="Filter Nama"
+                    pattern="[A-Za-z\s]*" class="column-filter" />
+            </th>
+            <td mat-cell *matCellDef="let row">{{ row.Name }}</td>
+        </ng-container>
+        <ng-container matColumnDef="mentorName">
+            <th mat-header-cell *matHeaderCellDef>
+                Mentor
+                <mat-select [(ngModel)]="mentorFilter" (selectionChange)="applyColumnFilter('Mentor', mentorFilter)"
+                    placeholder="Filter Mentor" class="column-filter">
+                    <mat-option value="">All</mat-option>
+                    <mat-option *ngFor="let Mentor of uniqueMentors" [value]="Mentor">{{ Mentor }}</mat-option>
+                </mat-select>
+            </th>
+            <td mat-cell *matCellDef="let row">{{ row.Mentor }}</td>
+        </ng-container>
+        <ng-container matColumnDef="level">
+            <th mat-header-cell *matHeaderCellDef>
+                Level
+                <mat-select [(ngModel)]="levelFilter" (selectionChange)="applyColumnFilter('Level', levelFilter)"
+                    placeholder="Filter Level" class="column-filter">
+                    <mat-option value="">All</mat-option>
+                    <mat-option *ngFor="let level of uniqueLevels" [value]="level">{{ level }}</mat-option>
+                </mat-select>
+            </th>
+            <td mat-cell *matCellDef="let row">{{ row.Level }}</td>
+        </ng-container>
+        <ng-container matColumnDef="percentage">
+            <th mat-header-cell *matHeaderCellDef>
+                % Complete
+                <input matInput [(ngModel)]="percentageFilter"
+                    (ngModelChange)="applyColumnFilter('CompletionStatus', percentageFilter)"
+                    placeholder="Filter Percentage" class="column-filter" />
+            </th>
+            <td mat-cell *matCellDef="let row">{{ row.CompletionStatus }}%</td>
+        </ng-container>
+        <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef> Actions </th>
+            <td mat-cell *matCellDef="let row">
+                <button mat-icon-button color="primary" aria-label="Edit" (click)="editRow(row)">
+                    <mat-icon>edit</mat-icon>
+                </button>
+
+
+            </td>
+        </ng-container>
+        <ng-container matColumnDef="delete">
+            <th mat-header-cell *matHeaderCellDef> Actions </th>
+            <td mat-cell *matCellDef="let row">
+                <button mat-icon-button color="primary" aria-label="Delete" (click)="delete(row.EmpNo)">
+                    <mat-icon>delete</mat-icon>
+                </button>
+            </td>
+        </ng-container>
+        <ng-container matColumnDef="details">
+            <th mat-header-cell *matHeaderCellDef> Details </th>
+            <td mat-cell *matCellDef="let row">
+                <button mat-raised-button color="primary" (click)="goToDetails(row.EmpNo)">
+                    <mat-icon>search</mat-icon>
+                </button>
+            </td>
+        </ng-container>
+
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+
+{{isAddRowFormOpen}}dfgg
+    <div *ngIf="isAddRowFormOpen" class="add-row-form">
+        <h3>Add a New Row</h3>
+        <form (ngSubmit)="submitAddRow()">
+            <label for="empId">Emp ID:</label>
+            <input matInput type="number" [(ngModel)]="newRow.EmpNo" name="empId" pattern="[0-9]*" required />
+
+
+            <label for="name">Name:</label>
+            <input matInput [(ngModel)]="newRow.Name" name="name" required />
+
+
+            <label for="mentor">Mentor:</label>
+            <input matInput [(ngModel)]="newRow.Mentor" name="mentor" required />
+
+
+            <label for="level">Level:</label>
+            <input matInput [(ngModel)]="newRow.Level" name="level" required />
+
+
+            <label for="percentage">Completion %:</label>
+            <input matInput type="number" [(ngModel)]="newRow.CompletionStatus" name="percentage" required
+                type="number" />
+
+
+            <button mat-raised-button color="primary" type="submit">Save Row</button>
+            <button mat-raised-button color="warn" (click)="closeAddRowForm()">Cancel</button>
+        </form>
+    </div>
+  344  <div  class="downlad-btn">
+    1111 111   <button mat-raised-button color="primary" (click)="openAddRowForm()">Add Row</button>
+    </div>
+    <button mat-raised-button color="primary" class="downlad-btn" (click)="downloadExcel()">Download Excel</button>
+    <mat-paginator [length]="associateData.data.length" [pageSize]="5" [pageSizeOptions]="[5, 10, 25]"
+        showFirstLastButtons></mat-paginator>
